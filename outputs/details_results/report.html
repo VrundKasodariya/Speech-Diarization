@@ -1,0 +1,64 @@
+<html><head><meta charset='utf-8'><title>Audio Analytics Report</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;margin:20px;color:#111827}table{border-collapse:collapse}th,td{border:1px solid #d1d5db;padding:6px 10px;vertical-align:top}img{max-width:100%;border:1px solid #d1d5db;margin:10px 0}</style>
+</head><body>
+<h1>Audio Analytics Report</h1>
+<p>Generated from segments_with_text JSON.</p>
+<h2>Summary</h2>
+<table border='1' cellpadding='6'>
+<tr><th>num_segments</th><td>38</td></tr>
+<tr><th>total_time_s</th><td>503.28</td></tr>
+<tr><th>speech_time_s</th><td>462.0</td></tr>
+<tr><th>speech_percent</th><td>91.8</td></tr>
+<tr><th>total_words</th><td>1114</td></tr>
+<tr><th>overall_wpm</th><td>144.68</td></tr>
+<tr><th>mean_wpm</th><td>163.05</td></tr>
+<tr><th>median_wpm</th><td>158.0</td></tr>
+<tr><th>mean_duration_s</th><td>12.158</td></tr>
+<tr><th>median_duration_s</th><td>9.0</td></tr>
+<tr><th>longest_segment_s</th><td>59.0</td></tr>
+<tr><th>shortest_segment_s</th><td>2.0</td></tr>
+<tr><th>avg_turn_length_s</th><td>12.158</td></tr>
+<tr><th>longest_monologue_s</th><td>59.0</td></tr>
+<tr><th>silence_time_s</th><td>41.28</td></tr>
+<tr><th>silence_percent</th><td>8.2</td></tr>
+<tr><th>question_count</th><td>0</td></tr>
+<tr><th>questions_per_min</th><td>0.0</td></tr>
+<tr><th>action_item_count</th><td>4</td></tr>
+<tr><th>action_items_per_min</th><td>0.477</td></tr>
+<tr><th>decision_count</th><td>5</td></tr>
+<tr><th>decisions_per_min</th><td>0.596</td></tr>
+<tr><th>avg_response_gap_s</th><td>1.237</td></tr>
+<tr><th>talk_time_gini</th><td>0.327</td></tr>
+</table>
+<h2>Charts</h2>
+<h3>WPM Over Time</h3>
+<p>Line chart of words per minute across the timeline. Each point is a segment, positioned at its midpoint time.</p>
+<img src='charts/wpm_over_time.png' alt='WPM Over Time'/>
+<h3>Segment Duration</h3>
+<p>Bar chart of segment durations in seconds. Each bar represents one segment in chronological order.</p>
+<img src='charts/segment_duration.png' alt='Segment Duration'/>
+<h3>Word Count per Segment</h3>
+<p>Line chart of word counts per segment. Higher points indicate denser or longer utterances.</p>
+<img src='charts/word_count_per_segment.png' alt='Word Count per Segment'/>
+<h3>Segment Timeline</h3>
+<p>Timeline showing when each speaker is active. Colored spans represent segments for each speaker.</p>
+<img src='charts/segment_timeline.png' alt='Segment Timeline'/>
+<h3>Words by Speaker</h3>
+<p>Horizontal bar chart of total words per speaker, sorted from most to least.</p>
+<img src='charts/words_by_speaker.png' alt='Words by Speaker'/>
+<h3>Questions per Segment</h3>
+<p>Line chart of how many questions appear in each segment.</p>
+<img src='charts/questions_per_segment.png' alt='Questions per Segment'/>
+<h3>Action Items per Segment</h3>
+<p>Line chart of action-item keyword hits per segment.</p>
+<img src='charts/action_items_per_segment.png' alt='Action Items per Segment'/>
+<h3>Decisions per Segment</h3>
+<p>Line chart of decision keyword hits per segment.</p>
+<img src='charts/decisions_per_segment.png' alt='Decisions per Segment'/>
+<h3>Response Gap per Segment</h3>
+<p>Line chart of the pause before each segment (seconds).</p>
+<img src='charts/response_gap_per_segment.png' alt='Response Gap per Segment'/>
+<h3>Meeting KPIs</h3>
+<p>Summary bar charts of timing, engagement, and balance metrics for the meeting.</p>
+<img src='charts/meeting_kpis.png' alt='Meeting KPIs'/>
+</body></html>

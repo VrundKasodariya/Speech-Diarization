@@ -1,13 +1,33 @@
-import librosa
-import soundfile as sf
+import shutil
+import subprocess
+import sys
 
 INPUT_FILE = "input.mp3"   # change if your file is .wav
 OUTPUT_FILE = "audio.wav"
 
-# Load audio and resample to 16kHz mono
-audio, sr = librosa.load(INPUT_FILE, sr=16000, mono=True)
+ffmpeg = shutil.which("ffmpeg")
+if not ffmpeg:
+    raise SystemExit(
+        "ffmpeg is required but was not found in PATH. "
+        "Install ffmpeg and try again."
+    )
 
-# Save as WAV
-sf.write(OUTPUT_FILE, audio, 16000)
+# Convert to 16kHz mono WAV
+cmd = [
+    ffmpeg,
+    "-y",
+    "-i",
+    INPUT_FILE,
+    "-ac",
+    "1",
+    "-ar",
+    "16000",
+    "-vn",
+    OUTPUT_FILE,
+]
+result = subprocess.run(cmd, capture_output=True, text=True)
+if result.returncode != 0:
+    sys.stderr.write(result.stderr)
+    raise SystemExit("ffmpeg conversion failed.")
 
 print("Converted to audio.wav (16kHz mono)")

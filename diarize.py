@@ -10,7 +10,7 @@ from sklearn.cluster import AgglomerativeClustering
 
 
 AUDIO_PATH = "audio.wav"
-N_SPEAKERS = 2
+N_SPEAKERS = 7
 WIN_SEC = 2.0
 HOP_SEC = 1.0
 MIN_SEC = 1.0
